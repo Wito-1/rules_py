@@ -111,6 +111,8 @@ def py_image_layer(
         root = "/",
         layer_groups = {},
         compress = "gzip",
+        compressor = None,
+        compressor_args = None,
         tar_args = [],
         compute_unused_inputs = 1,
         platform = None,
@@ -195,6 +197,8 @@ def py_image_layer(
             srcs = [binary],
             mtree = "{}.{}.manifest.spec".format(name, group_name),
             compress = compress,
+            compressor = compressor,
+            compressor_args = compressor_args,
             compute_unused_inputs = compute_unused_inputs,
             args = tar_args,
             **kwargs
